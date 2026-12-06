@@ -13,7 +13,7 @@ import pandas as pd
 # predictions to an xgboost-only process (see reports/VERIFICATION.md, F5).
 import xgboost  # noqa: F401
 import torch
-from config import ROOT, DUCKDB_PATH, INTERIM, PROCESSED, TAB, MODELS, WM_CLASSES
+from config import ROOT, DUCKDB_PATH, INTERIM, PROCESSED, TAB, MODELS, EMB_DIR, WM_CLASSES
 from pipeline.ingest_wm811k import resize_nearest
 from models.wafer_cnn.cnn import WaferCNN, one_hot
 from models.wafer_cnn.search import knn
@@ -141,8 +141,8 @@ def _cnn():
     m.eval()
     cal = json.loads((ART_W / "temperature.json").read_text())
     adj = cal["tau"] * torch.tensor(cal["log_ratio"], dtype=torch.float32)   # same prior correction as eval_cnn
-    base = np.load(ART_W / "train_embeddings.npy")                           # already L2-normalised
-    ids = np.load(ART_W / "train_embedding_ids.npy", allow_pickle=True)
+    base = np.load(EMB_DIR / "train_embeddings.npy").astype(np.float32)      # already L2-normalised
+    ids = np.load(EMB_DIR / "train_embedding_ids.npy", allow_pickle=True)
     return m, cal["T"], adj, base, ids, cal["t_none"]
 
 

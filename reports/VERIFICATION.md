@@ -143,6 +143,7 @@ Status: **Fixed** (code changed and re-run), **Reported** (it is a property of t
 | CP17 | Groq free-tier daily cap | 200,000 tokens/day ≈ 35–50 reports per key; when exceeded, a report waited up to 21 min in retries | Dashboard would hang | Medium | Fixed: daily-cap response fails at once with a clear message + test. Limit itself stays (free tier) |
 | CP18 | Hugging Face Inference | HTTP 402: needs pre-paid credits | Not evaluated | Low | Reported; code path kept and mock-tested |
 | CP19 | Key works locally, 401 in Docker | A pasted key kept a trailing quote; the code strips quotes, Docker's env_file does not | Copilot in Docker failed authentication | Low | Fixed: quote removed; `set_groq_key.sh` now strips quotes and spaces. Verified in Docker (auth OK, daily-cap message in 1.1 s) |
+| CP20 | Confidence on confident wafers | Example (Center, CNN 0.999): all four alternative cause hypotheses rated 'high'. `hedged` only checks unsure wafers | Several competing causes cannot all be likely; reads as overconfident | Low | **Open**: not measured; reports say hypotheses are to verify, not conclusions |
 | CP6 | `temperature 0` (PRD C-6) | Current Claude models reject `temperature` | Exact text is not reproducible | Low | Replaced by structured output + fixed prompts; evaluation reports pass rates |
 
 ## F. Engineering
@@ -176,8 +177,8 @@ Status: **Fixed** (code changed and re-run), **Reported** (it is a property of t
 | **High, reported (data limits, not bugs)** | 4 | A8 only 9 SECOM test failures (D2b: why it can't be enlarged), B1 failure-rate drift, D2 no static-test skill, D3 random-split CV inflation |
 | **High, fixed (copilot)** | 1 | CP1 outcome leakage into copilot tools |
 | **Medium** | 24 | B3, B5, C2, C3, C4, C10, D4, D6, E2, E4, W6 (fixed), W10, W13, W14, F2, Y1, Y2, Y3 (fixed/reported), CP2, CP5, CP13, CP14, CP16, CP17 (fixed/reported) |
-| **Low** | 20 | A6, A7, A9, B6, B7, C5, D7, W4, W16, F4, F7, F8, F14, F15, F16, Y4, CP6, CP15, CP18, CP19 |
-| **Open** | 1 | CP5: Claude evaluation needs API credits (`make copilot-eval DRAFTER=claude`) |
+| **Low** | 21 | A6, A7, A9, B6, B7, C5, D7, W4, W16, F4, F7, F8, F14, F15, F16, Y4, CP6, CP15, CP18, CP19, CP20 |
+| **Open** | 2 | CP5: Claude evaluation needs API credits (`make copilot-eval DRAFTER=claude`); CP20: confidence on confident wafers not measured |
 
 **What this means for the project:**
 - **Wafer layer: solid.** CNN 0.886 macro-F1, beats the baseline significantly, calibrated, no die-size shortcut. Missed defects were halved by the escape-averse point (9.0% → 4.7%) for 1.4% extra reviews.

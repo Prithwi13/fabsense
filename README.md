@@ -2,6 +2,14 @@
 
 FabSense answers a yield engineer's questions: **where is yield lost** (die-yield Pareto, excursion lots), **is the process drifting** (SPC), **which runs are likely to fail** (SECOM model), **what defect pattern a wafer shows, and where else it occurred** (wafer CNN + similar-wafer search), and **what to check first** (a read-only LangGraph copilot that drafts 8D sections D2–D5 with an open model, gpt-oss-120b on Groq's free tier by default). Everything is served through one API and one dashboard. The CNN also runs as a 0.6 MB INT8 edge model, checked on real Qualcomm phones and IoT boards.
 
+**Live demo:** _link added after deployment_ (Streamlit Community Cloud; runs on a 24 MB subset of the wafer data, every metric computed on the full data). Jump straight to a page with `?page=copilot`, `?page=wafer-defects` or `?page=edge`.
+
+| Overview | Wafer defects + similar wafers |
+|---|---|
+| ![Overview](reports/screenshots/overview.png) | ![Wafer defects](reports/screenshots/wafer-defects.png) |
+| **Copilot: grounded 8D draft** | **Edge: Mac + Qualcomm devices** |
+| ![Copilot](reports/screenshots/copilot.png) | ![Edge](reports/screenshots/edge.png) |
+
 Every number below comes from a script in this repo. `reports/VERIFICATION.md` audits each one with impact and severity.
 
 ## Results (one verified number per layer)
@@ -63,8 +71,11 @@ MLflow history:
 .venv/bin/mlflow ui --backend-store-uri sqlite:///mlflow.db
 ```
 
+## Host the dashboard (free)
+The repo includes a small demo data set (`demo/`, built by `python -m deploy.make_demo_data`); the app uses it automatically when the full data is absent. On [Streamlit Community Cloud](https://share.streamlit.io): New app → this repo → main file `app/streamlit_app.py` (dependencies: `app/requirements.txt`, CPU-only torch) → Advanced settings → Secrets: `GROQ_API_KEY = "..."`. The key stays on the server; visitors only see the pages. Without a key the copilot uses the template. Each visitor gets 3 live LLM drafts (`FABSENSE_LIVE_DRAFTS`); saved example reports are always shown, and when the free daily quota runs out the page falls back to the template and says so.
+
 ## Layout
-`pipeline/` ingest, splits, dedupe, cleaning, quality gate, DuckDB · `eda/` statistical tests · `spc/` control charts · `models/secom_xgb/` failure model · `models/wafer_cnn/` baseline, CNN, evaluation, search, CV · `edge/` ONNX/INT8 benchmark + Qualcomm AI Hub runs (`qai_hub_run.py`) · `copilot/` LangGraph agent, tools, defect guide, evals · `api/` FastAPI + shared service layer · `app/` Streamlit (8 pages) · `deploy/` Hugging Face Space bundle (`make_space.sh`) · `scripts/` key setup · `tests/` 51 tests · `reports/` FINDINGS.md, VERIFICATION.md, tables, figures.
+`pipeline/` ingest, splits, dedupe, cleaning, quality gate, DuckDB · `eda/` statistical tests · `spc/` control charts · `models/secom_xgb/` failure model · `models/wafer_cnn/` baseline, CNN, evaluation, search, CV · `edge/` ONNX/INT8 benchmark + Qualcomm AI Hub runs (`qai_hub_run.py`) · `copilot/` LangGraph agent, tools, defect guide, evals · `api/` FastAPI + shared service layer · `app/` Streamlit (8 pages) · `deploy/` demo data builder, Hugging Face Space bundle · `scripts/` key setup · `tests/` 51 tests · `reports/` FINDINGS.md, VERIFICATION.md, tables, figures.
 
 ## Note for macOS
 torch ships its own OpenMP runtime. Importing it before XGBoost, or next to faiss, crashes the process. The service imports XGBoost first, and similarity search uses NumPy (see VERIFICATION F5/F6).

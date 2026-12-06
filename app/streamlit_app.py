@@ -12,7 +12,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.colors import ListedColormap
 import streamlit as st
-from config import FIG, TAB, REPORTS, WM_CLASSES
+from config import FIG, TAB, REPORTS, WM_CLASSES, DEMO, ROOT
 from api import service as S
 
 st.set_page_config(page_title="FabSense", layout="wide")
@@ -31,9 +31,14 @@ st.sidebar.title("FabSense v1")
 st.sidebar.caption("Public benchmark data only (SECOM, WM-811K). The two datasets are not linked.")
 PAGES = ["Overview", "Yield & lots", "Wafer defects", "Edge (on-device)", "SPC (process drift)", "Run risk",
          "Copilot (8D draft)", "Data quality"]
-page = st.sidebar.radio("Page", PAGES)
+_slug = lambda p: p.split(" (")[0].lower().replace(" & ", "-").replace(" ", "-")   # ?page=copilot, ?page=wafer-defects
+_q = st.query_params.get("page", "")
+page = st.sidebar.radio("Page", PAGES, index=next((i for i, p in enumerate(PAGES) if _slug(p) == _q), 0))
 st.sidebar.markdown("---")
 st.sidebar.caption("Wafer maps: red = failed die, blue = good die, grey = no die.")
+if DEMO:
+    st.sidebar.info("Hosted demo: runs on a 24 MB subset of the wafer data (all defect wafers, 10,000 clean ones). "
+                    "All metrics shown were computed on the full data. Code: see the GitHub repo.")
 
 # ============================================================ Overview
 if page == "Overview":
@@ -58,7 +63,7 @@ if page == "Overview":
     c[1].metric("Defect classifier macro-F1", f"{w_['cnn_macro_f1']:.3f}", f"{w_['cnn_macro_f1'] - w_['baseline_macro_f1']:+.3f} vs feature baseline")
     c[2].metric("Missed defects (review mode)", f"{w_['escape_rate_escape_averse']:.1%}",
                 f"{w_['escape_rate_escape_averse'] - w_['escape_rate_default']:+.1%} vs default", delta_color="inverse")
-    c[3].metric("Run-risk ranking (SECOM)", f"{r5['lift']:.1f}× lift", f"top 5% of runs, p = {r5['perm_p_one_sided']:.3f}", delta_color="off")
+    c[3].metric("Run-risk ranking (SECOM)", f"{r5['lift']:.1f}× lift", f"top 5% of runs, p = {r5['perm_p_one_sided']:.2g}", delta_color="off")
     l, r = st.columns(2)
     l.image(str(FIG / "yield_loss_pareto.png"), caption="Where die yield is lost, by defect pattern (vs each product's normal yield)")
     r.image(str(FIG / "wm_class_heatmaps.png"), caption="What each pattern looks like: mean failure map per class")
@@ -134,6 +139,9 @@ elif page == "Wafer defects":
                    f"(P(none) {out['probabilities']['none']:.1%} is below the cut-off).")
     c2.bar_chart(pd.Series(out["probabilities"]))
     st.subheader("Most similar past wafers (CNN embedding, cosine)")
+    if DEMO:
+        st.caption("Demo index: all 17,517 defect training wafers + 10,000 of 102,878 clean ones, so neighbours can "
+                   "differ slightly from the full search (precision@5 0.867 was measured on the full index).")
     cols = st.columns(5)
     for col, s in zip(cols, out["similar_wafers"][:5]):
         col.pyplot(wafer_fig(S.get_wafer(s["wafer_id"])["map64"], f"{s['label']} ({s['cosine']:.2f})", 2))
@@ -242,6 +250,19 @@ elif page == "Copilot (8D draft)":
     import os
     from copilot import graph
     st.title("Yield copilot: 8D draft (D2-D5)")
+    ex_dir = REPORTS / "copilot" / "groq"
+    if ex_dir.exists():
+        st.subheader("Example reports (from the evaluation, gpt-oss-120b)")
+        import json as _j
+        cases = {c["id"]: c for c in map(_j.loads, (ROOT / "copilot" / "evals" / "cases.jsonl").read_text().splitlines())}
+        names = [f.stem for f in sorted(ex_dir.glob("*.md")) if f.stem in cases]
+        pick = st.selectbox("Evaluation case", names, index=names.index("center_hi_alerts") if "center_hi_alerts" in names else 0,
+                            format_func=lambda k: f"{cases[k]['intent']}  ({k})")
+        if cases[pick].get("user_note"):
+            st.caption(f"Engineer's note in this case: \"{cases[pick]['user_note']}\"")
+        with st.expander("Show the report", expanded=True):
+            st.markdown((ex_dir / f"{pick}.md").read_text())
+        st.subheader("Draft a new report")
     st.info("Demo scenario: pick a wafer and a run. The two public datasets are not linked, so the pairing is for "
             "illustration only. The copilot reads tools only; it cannot change data, recipes or equipment. Engineers decide.")
     c = st.columns(3)
@@ -255,7 +276,7 @@ elif page == "Copilot (8D draft)":
     rid = c[1].selectbox("Run", pr.run_id, format_func=lambda r: f"{r} | {int(pr.set_index('run_id').alerts[r])} SPC alerts")
     have_key = bool(os.environ.get("ANTHROPIC_API_KEY"))
     # FABSENSE_DRAFTERS limits the choices where a drafter cannot run (e.g. a hosted demo has no local Ollama)
-    allowed = [d for d in os.environ.get("FABSENSE_DRAFTERS", "claude,ollama,groq,hf,template").split(",") if d]
+    allowed = [d for d in os.environ.get("FABSENSE_DRAFTERS", "groq,template" if DEMO else "claude,ollama,groq,hf,template").split(",") if d]
     from copilot.drafters import _env_or_dotenv
     # Groq first: the default (best score, ~6 s per report); without its key the template comes first
     order = (["groq", "ollama", "claude", "hf", "template"] if _env_or_dotenv("GROQ_API_KEY")
@@ -272,10 +293,21 @@ elif page == "Copilot (8D draft)":
     note = st.text_input("Question or context (optional)", "")
     l, r = st.columns([1, 3])
     l.pyplot(wafer_fig(S.get_wafer(wid)["map64"], wid))
-    if r.button("Generate draft", type="primary"):
+    LIVE_CAP = int(os.environ.get("FABSENSE_LIVE_DRAFTS", 3 if DEMO else 1000))    # LLM drafts per visitor session
+    used = st.session_state.setdefault("live_drafts", 0)
+    if kind != "template" and used >= LIVE_CAP:
+        r.warning(f"This demo allows {LIVE_CAP} LLM drafts per visit (the free model quota is shared). "
+                  "The template drafter still works, and the example reports above show the model's output.")
+    elif r.button("Generate draft", type="primary"):
         try:
             with st.spinner("Calling tools and drafting..."):
+                if kind != "template":
+                    st.session_state.live_drafts = used + 1
                 out = graph.run(wid, rid, note or None, graph.get_drafter(kind))
+                if out["draft"] is None and "daily token limit" in str(out.get("error")):
+                    st.warning("The free model's daily quota is used up. Showing the template draft (no LLM) instead; "
+                               "the example reports above show the model's output.")
+                    out = graph.run(wid, rid, note or None, graph.get_drafter("template"))
             ck = out["check"] or {}
             m = st.columns(3)
             m[0].metric("Grounding self-check", "PASS" if ck.get("passed") else ("n.a." if out["route"] == "insufficient" else "FAIL"))

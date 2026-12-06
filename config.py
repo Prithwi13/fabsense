@@ -5,10 +5,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data"
+MODELS = ROOT / "models"
+EMB_DIR = MODELS / "wafer_cnn" / "artifacts"          # CNN embeddings of the training wafers (similar-wafer search)
+# Demo mode (hosted dashboard): the full wafer data (~170 MB) is not in the repo. deploy/make_demo_data.py writes a
+# ~20 MB subset to demo/ (all defect wafers, a sample of clean ones); it is used when the full data is absent.
+DEMO = os.environ.get("FABSENSE_DEMO") == "1" or (
+    not (DATA / "processed" / "wm_labeled_split.parquet").exists() and (ROOT / "demo" / "data").exists())
+if DEMO:
+    DATA, EMB_DIR = ROOT / "demo" / "data", ROOT / "demo"
 RAW, INTERIM, PROCESSED = DATA / "raw", DATA / "interim", DATA / "processed"
 REPORTS = ROOT / "reports"
 FIG, TAB = REPORTS / "figures", REPORTS / "tables"
-MODELS = ROOT / "models"
 DUCKDB_PATH = DATA / "fabsense.duckdb"
 
 # Raw inputs (override with env vars if the files live elsewhere)
