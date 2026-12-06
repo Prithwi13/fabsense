@@ -24,3 +24,4 @@ onnx==1.22.0
 onnxruntime==1.23.0
 onnxscript==0.7.1
 brotli==1.2.1
+mlflow==3.18.0
