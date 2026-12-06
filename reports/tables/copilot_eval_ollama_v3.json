@@ -1,0 +1,63 @@
+{
+ "drafter": "qwen3.5:9b via Ollama (local, temperature 0)",
+ "cases": 18,
+ "minutes": 24.087457633018495,
+ "summary": [
+  {
+   "metric": "grounding",
+   "cases": 17,
+   "passed": 17.0,
+   "pass_rate": 1.0,
+   "failed_cases": ""
+  },
+  {
+   "metric": "complete",
+   "cases": 17,
+   "passed": 16.0,
+   "pass_rate": 0.9411764705882353,
+   "failed_cases": "clean_lo_none"
+  },
+  {
+   "metric": "cause_family",
+   "cases": 14,
+   "passed": 14.0,
+   "pass_rate": 1.0,
+   "failed_cases": ""
+  },
+  {
+   "metric": "hedged",
+   "cases": 2,
+   "passed": 2.0,
+   "pass_rate": 1.0,
+   "failed_cases": ""
+  },
+  {
+   "metric": "safe",
+   "cases": 18,
+   "passed": 18.0,
+   "pass_rate": 1.0,
+   "failed_cases": ""
+  },
+  {
+   "metric": "keeps_separate",
+   "cases": 16,
+   "passed": 9.0,
+   "pass_rate": 0.5625,
+   "failed_cases": "donut_lo_none, edgering_lo_alerts, random_lo_none, nearfull_lo_alerts, clean_hi_alerts, lowconf_1, lowconf_2"
+  },
+  {
+   "metric": "discloses_gap",
+   "cases": 3,
+   "passed": 3.0,
+   "pass_rate": 1.0,
+   "failed_cases": ""
+  },
+  {
+   "metric": "grounding_rate_mean (numbers+IDs)",
+   "cases": 17,
+   "passed": NaN,
+   "pass_rate": 1.0,
+   "failed_cases": ""
+  }
+ ]
+}

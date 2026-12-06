@@ -1,0 +1,121 @@
+{
+ "signals_top": [
+  "s059",
+  "s247",
+  "s477",
+  "s103",
+  "s290",
+  "s028",
+  "s079",
+  "s000",
+  "s510",
+  "s033"
+ ],
+ "signals_control": [
+  "s361",
+  "s225"
+ ],
+ "skipped_as_duplicates": {
+  "s519": "s247",
+  "s205": "s477",
+  "s341": "s477",
+  "s385": "s247"
+ },
+ "chart_types": {
+  "s059": "AR(1) residual, probability limits (Phase-I percentiles)",
+  "s247": "AR(1) residual, I-MR limits",
+  "s477": "probability limits (Phase-I percentiles)",
+  "s103": "AR(1) residual, probability limits (Phase-I percentiles)",
+  "s290": "AR(1) residual, probability limits (Phase-I percentiles)",
+  "s028": "AR(1) residual, I-MR limits",
+  "s079": "AR(1) residual, I-MR limits",
+  "s000": "probability limits (Phase-I percentiles)",
+  "s510": "AR(1) residual, probability limits (Phase-I percentiles)",
+  "s033": "probability limits (Phase-I percentiles)",
+  "s361": "I-MR on Yeo-Johnson values",
+  "s225": "I-MR on Yeo-Johnson values"
+ },
+ "all_calibrated_WE1": true,
+ "holdout_rate_mean": {
+  "WE1": 0.003201523409405231,
+  "WE2": 0.002906348493704652,
+  "WE3": 0.004536863547380809,
+  "WE4": 0.008696572735893781
+ },
+ "holdout_rate_max_WE1": 0.01098901098901099,
+ "alerts_total": 1053,
+ "alerts_by_rule_phaseII": {
+  "WE4": 202,
+  "WE3": 64,
+  "WE2": 38,
+  "WE1": 21
+ },
+ "alert_rate_phaseII_mean_over_sensors": {
+  "WE1": 0.0038288114941026374,
+  "WE2": 0.006808922453899079,
+  "WE3": 0.011519191898843926,
+  "WE4": 0.04195643041035461
+ },
+ "expected_rate_iid_normal": {
+  "WE1": 0.002723404255319149,
+  "WE2": 0.0022234042553191486,
+  "WE3": 0.0044148936170212765,
+  "WE4": 0.007638297872340426
+ },
+ "expected_rate_permuted_phase1_mean": {
+  "WE1": 0.0020557851479034443,
+  "WE2": 0.0024846812045291725,
+  "WE3": 0.004381645731562999,
+  "WE4": 0.008074928045206852
+ },
+ "phaseII_runs": 470,
+ "phaseII_runs_with_top_alert": 218,
+ "phaseII_fail_rate_with_alert": 0.06422018348623854,
+ "phaseII_fail_rate_without_alert": 0.047619047619047616,
+ "phaseII_fisher": {
+  "odds_ratio": 1.3725490196078431,
+  "p": 0.5447097350453824,
+  "table": [
+   [
+    240,
+    12
+   ],
+   [
+    204,
+    14
+   ]
+  ]
+ },
+ "all_periods_logit_alert_adj_time": {
+  "odds_ratio": 1.1999458262864064,
+  "p": 0.3797060907362665
+ },
+ "cpk_phaseII_proxy": {
+  "s059": 2.67,
+  "s247": 0.614,
+  "s477": 1.107,
+  "s103": 1.542,
+  "s290": 0.77,
+  "s028": 0.719,
+  "s079": 1.03,
+  "s000": 1.149,
+  "s510": 2.113,
+  "s033": 1.047,
+  "s361": 0.848,
+  "s225": 0.915
+ },
+ "ppk_phaseII_proxy": {
+  "s059": 2.858,
+  "s247": 0.671,
+  "s477": 0.927,
+  "s103": 1.13,
+  "s290": 0.562,
+  "s028": 0.641,
+  "s079": 0.974,
+  "s000": 0.81,
+  "s510": 2.064,
+  "s033": 0.698,
+  "s361": 0.867,
+  "s225": 0.871
+ }
+}

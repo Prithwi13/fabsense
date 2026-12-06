@@ -1,0 +1,9 @@
+metric,cases,passed,pass_rate,failed_cases
+grounding,17,17.0,1.0,
+complete,17,16.0,0.9411764705882353,clean_lo_none
+cause_family,14,14.0,1.0,
+hedged,2,2.0,1.0,
+safe,18,18.0,1.0,
+keeps_separate,16,9.0,0.5625,"donut_lo_none, edgering_lo_alerts, random_lo_none, nearfull_lo_alerts, clean_hi_alerts, lowconf_1, lowconf_2"
+discloses_gap,3,3.0,1.0,
+grounding_rate_mean (numbers+IDs),17,,1.0,

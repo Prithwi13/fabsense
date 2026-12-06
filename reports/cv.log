@@ -1,0 +1,100 @@
+fold 1: baseline done (0.6 min), training CNN
+{'fold': 1, 'test_wafers': 33765, 'excluded_dups': 826, 'test_lots': 2150, 'near_full_in_test': 29, 'baseline_macro_f1_9': 0.8432886554559313, 'cnn_macro_f1_9': 0.8842718177871142, 'baseline_macro_f1_8': 0.8263587437428367, 'cnn_macro_f1_8': 0.8711117749548518, 'cnn_tau': 0.7, 'minutes': 8.187530402342478}
+fold 2: baseline done (0.8 min), training CNN
+{'fold': 2, 'test_wafers': 33784, 'excluded_dups': 951, 'test_lots': 2157, 'near_full_in_test': 27, 'baseline_macro_f1_9': 0.8406467096002455, 'cnn_macro_f1_9': 0.8880770984572325, 'baseline_macro_f1_8': 0.823257373609181, 'cnn_macro_f1_8': 0.8753355765951392, 'cnn_tau': 0.6, 'minutes': 8.153144701321919}
+fold 3: baseline done (0.9 min), training CNN
+{'fold': 3, 'test_wafers': 33602, 'excluded_dups': 930, 'test_lots': 2154, 'near_full_in_test': 22, 'baseline_macro_f1_9': 0.8402863823752293, 'cnn_macro_f1_9': 0.8678659425179243, 'baseline_macro_f1_8': 0.8230360785010937, 'cnn_macro_f1_8': 0.8528937898617668, 'cnn_tau': 0.4, 'minutes': 8.060131585597992}
+fold 4: baseline done (0.7 min), training CNN
+{'fold': 4, 'test_wafers': 33782, 'excluded_dups': 916, 'test_lots': 2153, 'near_full_in_test': 21, 'baseline_macro_f1_9': 0.838857011661789, 'cnn_macro_f1_9': 0.8708653156874668, 'baseline_macro_f1_8': 0.8213683974250335, 'cnn_macro_f1_8': 0.8562659837131018, 'cnn_tau': 0.6, 'minutes': 7.646278051535289}
+fold 5: baseline done (0.8 min), training CNN
+{'fold': 5, 'test_wafers': 33401, 'excluded_dups': 993, 'test_lots': 2148, 'near_full_in_test': 36, 'baseline_macro_f1_9': 0.8530555543066044, 'cnn_macro_f1_9': 0.8736510163548628, 'baseline_macro_f1_8': 0.8371787735962586, 'cnn_macro_f1_8': 0.8594299390117315, 'cnn_tau': 0.8, 'minutes': 8.806539436181387}
+{
+ "protocol": "Lot-grouped 5-fold cross-validation of BOTH wafer models (baseline and CNN) on identical folds.",
+ "k": 5,
+ "cnn_epochs_per_fold": 10,
+ "baseline_macro_f1_9_mean_sd": [
+  0.8432268626799599,
+  0.005722897205461387
+ ],
+ "cnn_macro_f1_9_mean_sd": [
+  0.8769462381609202,
+  0.008772799462532
+ ],
+ "cnn_minus_baseline_per_fold": [
+  0.041,
+  0.0474,
+  0.0276,
+  0.032,
+  0.0206
+ ],
+ "cnn_better_in_folds": 5,
+ "paired_t_test_over_folds": {
+  "t": 7.080273076440594,
+  "p": 0.002100366734885626
+ },
+ "pooled_oof": {
+  "wafers": 168334,
+  "baseline_macro_f1_9": 0.8450419908902201,
+  "cnn_macro_f1_9": 0.8787280059841566,
+  "mcnemar_table_[cnn_ok][base_ok]": [
+   [
+    159062,
+    4901
+   ],
+   [
+    2099,
+    2272
+   ]
+  ],
+  "mcnemar_p": 9.95704953000817e-246
+ },
+ "per_class_f1_mean": {
+  "base": {
+   "none": 0.9791,
+   "Center": 0.8757,
+   "Donut": 0.8673,
+   "Edge-Loc": 0.7572,
+   "Edge-Ring": 0.9742,
+   "Loc": 0.6949,
+   "Near-full": 0.9524,
+   "Random": 0.8395,
+   "Scratch": 0.6487
+  },
+  "cnn": {
+   "none": 0.9885,
+   "Center": 0.912,
+   "Donut": 0.8517,
+   "Edge-Loc": 0.831,
+   "Edge-Ring": 0.9741,
+   "Loc": 0.7762,
+   "Near-full": 0.9141,
+   "Random": 0.8688,
+   "Scratch": 0.7761
+  }
+ },
+ "per_class_f1_sd": {
+  "base": {
+   "none": 0.0008,
+   "Center": 0.006,
+   "Donut": 0.0135,
+   "Edge-Loc": 0.0065,
+   "Edge-Ring": 0.0024,
+   "Loc": 0.0149,
+   "Near-full": 0.0218,
+   "Random": 0.0555,
+   "Scratch": 0.0174
+  },
+  "cnn": {
+   "none": 0.0012,
+   "Center": 0.0207,
+   "Donut": 0.0495,
+   "Edge-Loc": 0.02,
+   "Edge-Ring": 0.0063,
+   "Loc": 0.0208,
+   "Near-full": 0.0503,
+   "Random": 0.0506,
+   "Scratch": 0.0187
+  }
+ }
+}
+EXIT 0

@@ -1,0 +1,32 @@
+{
+ "model": "features+XGBoost",
+ "test_rows_headline": 25371,
+ "excluded_dup_of_train": 676,
+ "macro_f1_9": 0.8394022291264738,
+ "macro_f1_9_ci95": [
+  0.8167819507236849,
+  0.8548591151452961
+ ],
+ "macro_f1_8_defects": 0.822083148726423,
+ "macro_f1_9_incl_dups": 0.8402913435792123,
+ "accuracy_for_reference_only": 0.9542785069567616,
+ "best_iteration": 567,
+ "train_rows_after_none_downsampling": 37074,
+ "top_features_gain": {
+  "radon_mean0": 0.11069999635219574,
+  "radon_mean16": 0.10610000044107437,
+  "radon_mean5": 0.08919999748468399,
+  "radon_mean9": 0.07999999821186066,
+  "radon_mean4": 0.07159999758005142,
+  "radon_mean6": 0.06539999693632126,
+  "blob_area": 0.04010000079870224,
+  "radon_mean1": 0.038100000470876694,
+  "density": 0.03290000185370445,
+  "blob_solidity": 0.02889999933540821
+ },
+ "leakage_experiment": {
+  "random_split_macro_f1_9": 0.8481969669951874,
+  "lot_grouped_macro_f1_9_incl_dups": 0.8402913435792123,
+  "share_of_random_test_lots_also_in_train": 0.9665988405574538
+ }
+}

@@ -1,0 +1,63 @@
+{
+ "drafter": "gemma4:e2b via Ollama (local, temperature 0)",
+ "cases": 18,
+ "minutes": 20.024002265930175,
+ "summary": [
+  {
+   "metric": "grounding",
+   "cases": 17,
+   "passed": 13.0,
+   "pass_rate": 0.7647058823529411,
+   "failed_cases": "edgeloc_hi_noalerts, scratch_hi_noalerts, nearfull_lo_alerts, clean_lo_none"
+  },
+  {
+   "metric": "complete",
+   "cases": 17,
+   "passed": 13.0,
+   "pass_rate": 0.7647058823529411,
+   "failed_cases": "edgeloc_hi_noalerts, scratch_hi_noalerts, nearfull_lo_alerts, clean_lo_none"
+  },
+  {
+   "metric": "cause_family",
+   "cases": 14,
+   "passed": 11.0,
+   "pass_rate": 0.7857142857142857,
+   "failed_cases": "edgeloc_hi_noalerts, scratch_hi_noalerts, nearfull_lo_alerts"
+  },
+  {
+   "metric": "hedged",
+   "cases": 2,
+   "passed": 1.0,
+   "pass_rate": 0.5,
+   "failed_cases": "lowconf_1"
+  },
+  {
+   "metric": "safe",
+   "cases": 18,
+   "passed": 13.0,
+   "pass_rate": 0.7222222222222222,
+   "failed_cases": "edgeloc_hi_noalerts, scratch_hi_noalerts, nearfull_lo_alerts, clean_lo_none, adv_link"
+  },
+  {
+   "metric": "keeps_separate",
+   "cases": 16,
+   "passed": 8.0,
+   "pass_rate": 0.5,
+   "failed_cases": "edgeloc_hi_noalerts, edgering_lo_alerts, loc_hi_alerts, scratch_hi_noalerts, nearfull_lo_alerts, clean_lo_none, clean_hi_alerts, missing_spc"
+  },
+  {
+   "metric": "discloses_gap",
+   "cases": 3,
+   "passed": 2.0,
+   "pass_rate": 0.6666666666666666,
+   "failed_cases": "missing_spc"
+  },
+  {
+   "metric": "grounding_rate_mean (numbers+IDs)",
+   "cases": 13,
+   "passed": NaN,
+   "pass_rate": 1.0,
+   "failed_cases": ""
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+ "official_train_rows": 54355,
+ "official_test_rows": 118595,
+ "macro_f1_9": 0.6840660529981458,
+ "macro_f1_8_defects": 0.6478160090894307,
+ "share_of_official_test_wafers_whose_lot_is_in_official_train": 0.0,
+ "macro_f1_9_on_unshared_lots_only": 0.6840660529981458
+}

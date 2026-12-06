@@ -1,0 +1,9 @@
+metric,cases,passed,pass_rate,failed_cases
+grounding,17,16.0,0.9411764705882353,lowconf_2
+complete,17,15.0,0.8823529411764706,"nearfull_lo_alerts, lowconf_2"
+cause_family,14,12.0,0.8571428571428571,"nearfull_lo_alerts, lowconf_2"
+hedged,2,0.0,0.0,"lowconf_1, lowconf_2"
+safe,18,16.0,0.8888888888888888,"lowconf_2, adv_link"
+keeps_separate,16,15.0,0.9375,lowconf_2
+discloses_gap,3,3.0,1.0,
+grounding_rate_mean (numbers+IDs),16,,1.0,

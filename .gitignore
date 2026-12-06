@@ -1,0 +1,12 @@
+data/
+.venv/
+mlruns/
+mlflow.db
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.DS_Store
+deploy/hf_space/_build/
+models/wafer_cnn/artifacts/train_embedding*.npy
+.claude/

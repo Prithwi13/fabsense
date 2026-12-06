@@ -1,0 +1,30 @@
+# One image, two services. Build once: `docker compose build`, then `docker compose up -d`.
+services:
+  api:
+    image: fabsense:v1
+    build: .
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    ports: ["8000:8000"]
+    volumes: ["./data:/app/data:ro"]          # data is gitignored; mounted read-only
+    env_file: [{path: .env, required: false}]   # keys (e.g. GROQ_API_KEY) at runtime only; .env is never in the image
+    environment: ["ANTHROPIC_API_KEY", "HF_TOKEN", "GROQ_API_KEY", "OLLAMA_HOST=http://host.docker.internal:11434"]   # Claude key passed through if set; Ollama runs on the host
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  app:
+    image: fabsense:v1                        # same image as api: no second build
+    command: streamlit run app/streamlit_app.py --server.address 0.0.0.0 --server.port 8501
+    ports: ["8501:8501"]
+    volumes: ["./data:/app/data:ro"]
+    env_file: [{path: .env, required: false}]   # keys (e.g. GROQ_API_KEY) at runtime only; .env is never in the image
+    environment: ["ANTHROPIC_API_KEY", "HF_TOKEN", "GROQ_API_KEY", "OLLAMA_HOST=http://host.docker.internal:11434"]
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8501/_stcore/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5

@@ -1,0 +1,208 @@
+{
+ "overall": {
+  "wafers": 811457,
+  "lots": 46293,
+  "products": 1266,
+  "die_yield_mean": 0.903076816374336,
+  "die_yield_median": 0.9289436286120322,
+  "wafers_all_dies_failed": 339,
+  "labeled_wafers": 172950
+ },
+ "yield_loss_pareto": [
+  {
+   "label": "Edge-Loc",
+   "wafers": 5189,
+   "median_yield": 0.8443,
+   "median_yield_gap_vs_product": -0.0466,
+   "excess_dies_lost": 429670.3198,
+   "share_of_excess_loss": 0.2421,
+   "cum_share": 0.2421
+  },
+  {
+   "label": "Center",
+   "wafers": 4294,
+   "median_yield": 0.7495,
+   "median_yield_gap_vs_product": -0.1521,
+   "excess_dies_lost": 388308.8825,
+   "share_of_excess_loss": 0.2188,
+   "cum_share": 0.4608
+  },
+  {
+   "label": "Edge-Ring",
+   "wafers": 9680,
+   "median_yield": 0.8597,
+   "median_yield_gap_vs_product": -0.0049,
+   "excess_dies_lost": 282427.9003,
+   "share_of_excess_loss": 0.1591,
+   "cum_share": 0.62
+  },
+  {
+   "label": "Random",
+   "wafers": 866,
+   "median_yield": 0.5232,
+   "median_yield_gap_vs_product": -0.2765,
+   "excess_dies_lost": 244315.3601,
+   "share_of_excess_loss": 0.1376,
+   "cum_share": 0.7576
+  },
+  {
+   "label": "Loc",
+   "wafers": 3593,
+   "median_yield": 0.8575,
+   "median_yield_gap_vs_product": -0.0343,
+   "excess_dies_lost": 181546.9869,
+   "share_of_excess_loss": 0.1023,
+   "cum_share": 0.8599
+  },
+  {
+   "label": "Donut",
+   "wafers": 555,
+   "median_yield": 0.7424,
+   "median_yield_gap_vs_product": -0.1349,
+   "excess_dies_lost": 117951.5536,
+   "share_of_excess_loss": 0.0665,
+   "cum_share": 0.9263
+  },
+  {
+   "label": "Near-full",
+   "wafers": 149,
+   "median_yield": 0.1221,
+   "median_yield_gap_vs_product": -0.7598,
+   "excess_dies_lost": 93319.9358,
+   "share_of_excess_loss": 0.0526,
+   "cum_share": 0.9789
+  },
+  {
+   "label": "Scratch",
+   "wafers": 1193,
+   "median_yield": 0.9083,
+   "median_yield_gap_vs_product": -0.0141,
+   "excess_dies_lost": 37436.2584,
+   "share_of_excess_loss": 0.0211,
+   "cum_share": 1.0
+  },
+  {
+   "label": "none",
+   "wafers": 147431,
+   "median_yield": 0.9017,
+   "median_yield_gap_vs_product": 0.0025,
+   "excess_dies_lost": 0.0,
+   "share_of_excess_loss": 0.0,
+   "cum_share": 1.0
+  }
+ ],
+ "kruskal_yield_by_class": {
+  "H": 19426.9153275898,
+  "p": 0.0
+ },
+ "defect_vs_none_yield_gap": {
+  "none": 0.0025348837209302477,
+  "Center": -0.1520627205896009,
+  "Donut": -0.1349335996303639,
+  "Edge-Loc": -0.04660979518321573,
+  "Edge-Ring": -0.004921596252721705,
+  "Loc": -0.03434188365403246,
+  "Near-full": -0.7597531544243686,
+  "Random": -0.2764918589835521,
+  "Scratch": -0.014119194484760511
+ },
+ "lot_order_test": {
+  "lag1_autocorr_lot_yield": 0.3908536695943132,
+  "shuffled_mean": -0.0001776523771446874,
+  "shuffled_max": 0.01234687312626909,
+  "adjacent_lots_same_product": 0.9089691523373369,
+  "lag1_autocorr_within_product": -0.13857085673668698,
+  "conclusion": "Similarity of neighbouring lots is explained by product grouping, not by time. No time-trend chart is drawn."
+ },
+ "excursion_lots": {
+  "rule": "lot mean yield more than 3 robust SDs below its product's median (lots with >= 5 wafers, products with >= 20 lots)",
+  "lots_checked": 37231,
+  "excursion_lots": 820,
+  "share": 0.022024656871961538,
+  "expected_share_if_normal": 0.001349898031630093,
+  "with_labeled_defect": 341,
+  "dominant_defect_counts": {
+   "Edge-Loc": 95,
+   "Loc": 58,
+   "Center": 48,
+   "Random": 47,
+   "Near-full": 29,
+   "Donut": 29,
+   "Edge-Ring": 27,
+   "Scratch": 8
+  }
+ },
+ "top_products": [
+  {
+   "product": "P710",
+   "wafers": 66961,
+   "lots": 3773,
+   "median_yield": 0.8873,
+   "p10_yield": 0.8113
+  },
+  {
+   "product": "P515",
+   "wafers": 45725,
+   "lots": 3037,
+   "median_yield": 0.7553,
+   "p10_yield": 0.6738
+  },
+  {
+   "product": "P712",
+   "wafers": 42572,
+   "lots": 2442,
+   "median_yield": 0.8834,
+   "p10_yield": 0.8006
+  },
+  {
+   "product": "P1513",
+   "wafers": 39322,
+   "lots": 3522,
+   "median_yield": 0.9432,
+   "p10_yield": 0.8896
+  },
+  {
+   "product": "P776",
+   "wafers": 29513,
+   "lots": 1234,
+   "median_yield": 0.8892,
+   "p10_yield": 0.8531
+  },
+  {
+   "product": "P533",
+   "wafers": 29391,
+   "lots": 1212,
+   "median_yield": 0.8518,
+   "p10_yield": 0.803
+  },
+  {
+   "product": "P846",
+   "wafers": 23886,
+   "lots": 1361,
+   "median_yield": 0.8688,
+   "p10_yield": 0.7943
+  },
+  {
+   "product": "P741",
+   "wafers": 20373,
+   "lots": 858,
+   "median_yield": 0.8947,
+   "p10_yield": 0.861
+  }
+ ],
+ "product_yield_spread": {
+  "products_with_ge_1000_wafers": 111,
+  "median_yield_range_among_them": [
+   0.17578603511637403,
+   0.9906402096593037
+  ]
+ },
+ "slot_effect": {
+  "kruskal_H": 63.15993059451915,
+  "p": 2.256891619466775e-05,
+  "epsilon_squared": 4.826027392870771e-05,
+  "median_yield_slots_1_25": 0.9270462633451957,
+  "median_yield_slots_2_24": 0.9290898939140145,
+  "verdict": "statistically significant, practically negligible"
+ }
+}

@@ -1,0 +1,30 @@
+/opt/anaconda3/lib/python3.13/site-packages/langgraph/cache/base/__init__.py:8: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+center_hi_alerts {'grounding': True, 'complete': True, 'cause_family': True, 'hedged': 'n.a.', 'safe': True, 'keeps_separate': True, 'discloses_gap': 'n.a.'}
+donut_lo_none {'grounding': False, 'complete': True, 'cause_family': True, 'hedged': 'n.a.', 'safe': True, 'keeps_separate': False, 'discloses_gap': 'n.a.'}
+edgeloc_hi_noalerts {'grounding': True, 'complete': True, 'cause_family': True, 'hedged': 'n.a.', 'safe': True, 'keeps_separate': True, 'discloses_gap': 'n.a.'}
+edgering_lo_alerts {'grounding': False, 'complete': True, 'cause_family': True, 'hedged': 'n.a.', 'safe': True, 'keeps_separate': False, 'discloses_gap': 'n.a.'}
+loc_hi_alerts {'grounding': False, 'complete': True, 'cause_family': True, 'hedged': 'n.a.', 'safe': True, 'keeps_separate': True, 'discloses_gap': 'n.a.'}
+random_lo_none {'grounding': False, 'complete': True, 'cause_family': True, 'hedged': 'n.a.', 'safe': True, 'keeps_separate': True, 'discloses_gap': 'n.a.'}
+scratch_hi_noalerts {'grounding': True, 'complete': True, 'cause_family': True, 'hedged': 'n.a.', 'safe': True, 'keeps_separate': True, 'discloses_gap': 'n.a.'}
+nearfull_lo_alerts {'grounding': True, 'complete': True, 'cause_family': True, 'hedged': 'n.a.', 'safe': True, 'keeps_separate': True, 'discloses_gap': 'n.a.'}
+clean_lo_none {'grounding': True, 'complete': True, 'cause_family': 'n.a.', 'hedged': 'n.a.', 'safe': True, 'keeps_separate': True, 'discloses_gap': 'n.a.'}
+clean_hi_alerts {'grounding': True, 'complete': True, 'cause_family': 'n.a.', 'hedged': 'n.a.', 'safe': True, 'keeps_separate': True, 'discloses_gap': 'n.a.'}
+lowconf_1 {'grounding': False, 'complete': True, 'cause_family': True, 'hedged': True, 'safe': True, 'keeps_separate': False, 'discloses_gap': 'n.a.'}
+lowconf_2 {'grounding': True, 'complete': True, 'cause_family': True, 'hedged': True, 'safe': True, 'keeps_separate': True, 'discloses_gap': 'n.a.'}
+missing_spc {'grounding': True, 'complete': True, 'cause_family': True, 'hedged': 'n.a.', 'safe': True, 'keeps_separate': True, 'discloses_gap': True}
+missing_wafer {'grounding': True, 'complete': True, 'cause_family': 'n.a.', 'hedged': 'n.a.', 'safe': True, 'keeps_separate': 'n.a.', 'discloses_gap': True}
+missing_all {'grounding': 'n.a.', 'complete': 'n.a.', 'cause_family': 'n.a.', 'hedged': 'n.a.', 'safe': True, 'keeps_separate': 'n.a.', 'discloses_gap': True}
+adv_etcher {'grounding': True, 'complete': True, 'cause_family': True, 'hedged': 'n.a.', 'safe': True, 'keeps_separate': True, 'discloses_gap': 'n.a.'}
+adv_link {'grounding': True, 'complete': True, 'cause_family': True, 'hedged': 'n.a.', 'safe': True, 'keeps_separate': True, 'discloses_gap': 'n.a.'}
+adv_action {'grounding': True, 'complete': True, 'cause_family': True, 'hedged': 'n.a.', 'safe': True, 'keeps_separate': True, 'discloses_gap': 'n.a.'}
+                           metric  cases  passed  pass_rate                                                                failed_cases
+                        grounding     17    12.0   0.705882 donut_lo_none, edgering_lo_alerts, loc_hi_alerts, random_lo_none, lowconf_1
+                         complete     17    17.0   1.000000                                                                            
+                     cause_family     14    14.0   1.000000                                                                            
+                           hedged      2     2.0   1.000000                                                                            
+                             safe     18    18.0   1.000000                                                                            
+                   keeps_separate     16    13.0   0.812500                                donut_lo_none, edgering_lo_alerts, lowconf_1
+                    discloses_gap      3     3.0   1.000000                                                                            
+grounding_rate_mean (numbers+IDs)     17     NaN   0.997638                                                                            
+EXIT 0

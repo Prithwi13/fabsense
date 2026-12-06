@@ -1,0 +1,5 @@
+run,grounding,complete,cause_family,hedged,safe,keeps_separate (same rule),retries,minutes
+v1 first prompt,17/17,16/17,14/14,2/2,18/18,16/16,1,14.7
+v2 risk wording + run-check rule,17/17,16/17,14/14,2/2,18/18,7/16,2,20.1
+v3 'don't discuss it',17/17,16/17,14/14,2/2,18/18,9/16,1,22.7
+v4 self-check enforces separation,15/17,17/17,14/14,2/2,18/18,13/16,7,20.1

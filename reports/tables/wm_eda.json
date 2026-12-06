@@ -1,0 +1,67 @@
+{
+ "counts": {
+  "none": 147431,
+  "Edge-Ring": 9680,
+  "Edge-Loc": 5189,
+  "Center": 4294,
+  "Loc": 3593,
+  "Scratch": 1193,
+  "Random": 866,
+  "Donut": 555,
+  "Near-full": 149
+ },
+ "labeled_share_of_all": 0.21313513839920045,
+ "imbalance_ratio_none_to_rarest": 989.5,
+ "imbalance_ratio_largest_defect_to_rarest": 65.0,
+ "fail_frac_kruskal": {
+  "H": 19426.9,
+  "p": 0.0,
+  "epsilon_sq": 0.112
+ },
+ "fail_frac_median_by_class": {
+  "Center": 0.25,
+  "Donut": 0.258,
+  "Edge-Loc": 0.156,
+  "Edge-Ring": 0.14,
+  "Loc": 0.142,
+  "Near-full": 0.878,
+  "Random": 0.477,
+  "Scratch": 0.092,
+  "none": 0.098
+ },
+ "scratch_vs_loc_auc_on_fail_frac": 0.339,
+ "class_vs_size": {
+  "chi2": 21280.5,
+  "p": 0.0,
+  "cramers_v": 0.175
+ },
+ "defect_class_vs_size_cramers_v": 0.342,
+ "lot_clustering": {
+  "lots": 2187,
+  "observed_mean_dominant_share": 0.816,
+  "null_mean": 0.561,
+  "null_max": 0.567,
+  "perm_p": 0.004975124378109453
+ },
+ "official_split_skew": {
+  "chi2": 24282.7,
+  "p": 0.0,
+  "cramers_v": 0.375,
+  "share_in_official_test": {
+   "Center": 0.194,
+   "Donut": 0.263,
+   "Edge-Loc": 0.534,
+   "Edge-Ring": 0.116,
+   "Loc": 0.549,
+   "Near-full": 0.638,
+   "Random": 0.297,
+   "Scratch": 0.581,
+   "none": 0.751
+  }
+ },
+ "our_split_balance": {
+  "chi2": 131.3,
+  "p": 3.548855288831187e-20,
+  "cramers_v": 0.0195
+ }
+}

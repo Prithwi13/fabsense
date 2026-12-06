@@ -1,0 +1,256 @@
+{
+ "fail_rate_by_month": {
+  "2008-07": 0.2222,
+  "2008-08": 0.0919,
+  "2008-09": 0.0288,
+  "2008-10": 0.0613
+ },
+ "chi2_month_vs_fail": {
+  "chi2": 44.11,
+  "dof": 3,
+  "p": 1.4298691470898408e-09
+ },
+ "logit_trend_fail_vs_days": {
+  "coef_per_day": -0.02166411770624436,
+  "p": 1.984855752886181e-06,
+  "odds_ratio_per_30_days": 0.5220856985080887
+ },
+ "normality": {
+  "tested": 443,
+  "reject_normal_at_0.05": 428,
+  "share_rejected": 0.963963963963964
+ },
+ "skew_abs_gt_1_share": 0.6486486486486487,
+ "independent_signals_among_bh_significant": {
+  "significant": 22,
+  "independent_at_rho_0.9": 16,
+  "list": [
+   "s059",
+   "s247",
+   "s477",
+   "s103",
+   "s290",
+   "s028",
+   "s079",
+   "s000",
+   "s510",
+   "s033",
+   "s021",
+   "s333",
+   "s122",
+   "s129",
+   "s197",
+   "s377"
+  ]
+ },
+ "univariate": {
+  "tested": 444,
+  "raw_p_lt_0.05": 76,
+  "expected_false_pos_at_0.05": 22.2,
+  "bh_q_lt_0.05_mw": 22,
+  "bh_q_lt_0.10_mw": 35,
+  "bh_q_lt_0.05_welch": 9,
+  "top10": [
+   {
+    "sensor": "s059",
+    "auc": 0.75597,
+    "p_mw": 0.0,
+    "q_mw": 0.0
+   },
+   {
+    "sensor": "s247",
+    "auc": 0.67206,
+    "p_mw": 0.0,
+    "q_mw": 0.00053
+   },
+   {
+    "sensor": "s519",
+    "auc": 0.67118,
+    "p_mw": 0.0,
+    "q_mw": 0.00053
+   },
+   {
+    "sensor": "s477",
+    "auc": 0.65287,
+    "p_mw": 1e-05,
+    "q_mw": 0.00069
+   },
+   {
+    "sensor": "s205",
+    "auc": 0.65174,
+    "p_mw": 1e-05,
+    "q_mw": 0.00069
+   },
+   {
+    "sensor": "s103",
+    "auc": 0.64712,
+    "p_mw": 1e-05,
+    "q_mw": 0.00107
+   },
+   {
+    "sensor": "s341",
+    "auc": 0.64274,
+    "p_mw": 3e-05,
+    "q_mw": 0.00165
+   },
+   {
+    "sensor": "s290",
+    "auc": 0.6278,
+    "p_mw": 0.00018,
+    "q_mw": 0.0101
+   },
+   {
+    "sensor": "s028",
+    "auc": 0.37432,
+    "p_mw": 0.00023,
+    "q_mw": 0.01059
+   },
+   {
+    "sensor": "s079",
+    "auc": 0.62467,
+    "p_mw": 0.00024,
+    "q_mw": 0.01059
+   }
+  ]
+ },
+ "missing_blocks": [
+  {
+   "block": "miss_block_00",
+   "n_sensors": 12,
+   "n_missing_runs": 921,
+   "fail_rate_missing": 0.0771,
+   "fail_rate_present": 0.0398,
+   "odds_ratio": 2.0166,
+   "p": 0.0798,
+   "q": 0.2393
+  },
+  {
+   "block": "miss_block_01",
+   "n_sensors": 12,
+   "n_missing_runs": 254,
+   "fail_rate_missing": 0.0709,
+   "fail_rate_present": 0.0712,
+   "odds_ratio": 0.9953,
+   "p": 1.0,
+   "q": 1.0
+  },
+  {
+   "block": "miss_block_02",
+   "n_sensors": 8,
+   "n_missing_runs": 271,
+   "fail_rate_missing": 0.0849,
+   "fail_rate_present": 0.0666,
+   "odds_ratio": 1.3001,
+   "p": 0.34,
+   "q": 0.5859
+  },
+  {
+   "block": "miss_block_03",
+   "n_sensors": 7,
+   "n_missing_runs": 20,
+   "fail_rate_missing": 0.0,
+   "fail_rate_present": 0.0724,
+   "odds_ratio": 0.0,
+   "p": 0.3906,
+   "q": 0.5859
+  },
+  {
+   "block": "miss_block_04",
+   "n_sensors": 4,
+   "n_missing_runs": 488,
+   "fail_rate_missing": 0.0389,
+   "fail_rate_present": 0.0969,
+   "odds_ratio": 0.3777,
+   "p": 0.0002,
+   "q": 0.0019
+  },
+  {
+   "block": "miss_block_05",
+   "n_sensors": 4,
+   "n_missing_runs": 988,
+   "fail_rate_missing": 0.0729,
+   "fail_rate_present": 0.055,
+   "odds_ratio": 1.3493,
+   "p": 0.6933,
+   "q": 0.7799
+  },
+  {
+   "block": "miss_block_06",
+   "n_sensors": 4,
+   "n_missing_runs": 334,
+   "fail_rate_missing": 0.0329,
+   "fail_rate_present": 0.0878,
+   "odds_ratio": 0.3538,
+   "p": 0.0008,
+   "q": 0.0036
+  },
+  {
+   "block": "miss_block_07",
+   "n_sensors": 4,
+   "n_missing_runs": 998,
+   "fail_rate_missing": 0.0731,
+   "fail_rate_present": 0.0505,
+   "odds_ratio": 1.4837,
+   "p": 0.5386,
+   "q": 0.6925
+  },
+  {
+   "block": "miss_block_08",
+   "n_sensors": 4,
+   "n_missing_runs": 697,
+   "fail_rate_missing": 0.0617,
+   "fail_rate_present": 0.0875,
+   "odds_ratio": 0.6857,
+   "p": 0.1139,
+   "q": 0.2562
+  }
+ ],
+ "redundancy": {
+  "pairs_abs_r_gt_0.95": 266,
+  "pairs_abs_r_gt_0.80": 646
+ },
+ "lag1_autocorr": {
+  "median": 0.06334808083942096,
+  "share_gt_0.2": 0.1554054054054054,
+  "share_gt_0.5": 0.04954954954954955
+ },
+ "covariate_drift_train_vs_test": {
+  "tested": 440,
+  "bh_q_lt_0.05": 366,
+  "share_shifted": 0.8318181818181818,
+  "top5": [
+   {
+    "sensor": "s116",
+    "ks": 0.762
+   },
+   {
+    "sensor": "s542",
+    "ks": 0.61
+   },
+   {
+    "sensor": "s132",
+    "ks": 0.594
+   },
+   {
+    "sensor": "s543",
+    "ks": 0.548
+   },
+   {
+    "sensor": "s544",
+    "ks": 0.525
+   }
+  ]
+ },
+ "top_univariate_sensors_shifted": {
+  "s059": true,
+  "s247": false,
+  "s519": false,
+  "s477": true,
+  "s205": true,
+  "s103": true,
+  "s341": true,
+  "s290": true,
+  "s028": true,
+  "s079": true
+ }
+}

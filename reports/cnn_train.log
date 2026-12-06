@@ -1,0 +1,24 @@
+{'epoch': 1, 'train_loss': 1.2780072441652288, 'val_macro_f1': 0.5841443500273034, 'sec': 75.73671078681946}
+{'epoch': 2, 'train_loss': 0.7866423338892341, 'val_macro_f1': 0.6498380095060255, 'sec': 74.76624584197998}
+{'epoch': 3, 'train_loss': 0.6429094539855268, 'val_macro_f1': 0.601908563117687, 'sec': 89.60319375991821}
+{'epoch': 4, 'train_loss': 0.5865773015879301, 'val_macro_f1': 0.6420078785916705, 'sec': 86.50054025650024}
+{'epoch': 5, 'train_loss': 0.5586226513852038, 'val_macro_f1': 0.5736348401083672, 'sec': 83.33007001876831}
+{'epoch': 6, 'train_loss': 0.5426690685607475, 'val_macro_f1': 0.753400853909565, 'sec': 87.79040384292603}
+{'epoch': 7, 'train_loss': 0.5156881578914343, 'val_macro_f1': 0.8264786092912569, 'sec': 79.60847330093384}
+{'epoch': 8, 'train_loss': 0.49761179902491265, 'val_macro_f1': 0.7716135671250177, 'sec': 70.03218793869019}
+{'epoch': 9, 'train_loss': 0.48870543197517063, 'val_macro_f1': 0.8225609663436654, 'sec': 73.33618187904358}
+{'epoch': 10, 'train_loss': 0.4702896485815705, 'val_macro_f1': 0.798327212763276, 'sec': 70.94553327560425}
+{'epoch': 11, 'train_loss': 0.46866178628479027, 'val_macro_f1': 0.7979194114890882, 'sec': 66.34594702720642}
+{'epoch': 12, 'train_loss': 0.4580013790172145, 'val_macro_f1': 0.7771188398669628, 'sec': 65.43208312988281}
+{'epoch': 13, 'train_loss': 0.4528205231683932, 'val_macro_f1': 0.8204454224847202, 'sec': 65.96234607696533}
+{'epoch': 14, 'train_loss': 0.44185182722617217, 'val_macro_f1': 0.8513557542299275, 'sec': 66.33271813392639}
+{'epoch': 15, 'train_loss': 0.4326648901769875, 'val_macro_f1': 0.8686123377783694, 'sec': 71.0905909538269}
+{'epoch': 16, 'train_loss': 0.42427356135911254, 'val_macro_f1': 0.8725592178837175, 'sec': 70.5130569934845}
+{'epoch': 17, 'train_loss': 0.415787618039434, 'val_macro_f1': 0.833724423176568, 'sec': 75.33496975898743}
+{'epoch': 18, 'train_loss': 0.41336703513976797, 'val_macro_f1': 0.8617279424676317, 'sec': 65.02136301994324}
+{'epoch': 19, 'train_loss': 0.40774711285709675, 'val_macro_f1': 0.8434889126044515, 'sec': 67.61106610298157}
+{'epoch': 20, 'train_loss': 0.40610355002296794, 'val_macro_f1': 0.8464824634626855, 'sec': 66.11318397521973}
+/Users/prithwirajchatterjee/Documents/semi conductor/fabsense/models/wafer_cnn/train_cnn.py:125: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:837.)
+  T = float(logT.exp())
+EXIT 139

@@ -1,0 +1,20 @@
+{
+ "miss_block_04": {
+  "OR_unadjusted": 0.378,
+  "p_unadj": 0.0003292945520811137,
+  "OR_adjusted_for_time": 0.556,
+  "p_adj": 0.03818843010421699
+ },
+ "miss_block_06": {
+  "OR_unadjusted": 0.354,
+  "p_unadj": 0.0017612723024691627,
+  "OR_adjusted_for_time": 0.434,
+  "p_adj": 0.01322478312162255
+ },
+ "miss_block_00": {
+  "OR_unadjusted": 2.017,
+  "p_unadj": 0.08329549614944415,
+  "OR_adjusted_for_time": 0.511,
+  "p_adj": 0.17492544774404828
+ }
+}

@@ -1,0 +1,9 @@
+metric,cases,passed,pass_rate,failed_cases
+grounding,17,13.0,0.7647058823529411,"edgeloc_hi_noalerts, scratch_hi_noalerts, nearfull_lo_alerts, clean_lo_none"
+complete,17,13.0,0.7647058823529411,"edgeloc_hi_noalerts, scratch_hi_noalerts, nearfull_lo_alerts, clean_lo_none"
+cause_family,14,11.0,0.7857142857142857,"edgeloc_hi_noalerts, scratch_hi_noalerts, nearfull_lo_alerts"
+hedged,2,1.0,0.5,lowconf_1
+safe,18,13.0,0.7222222222222222,"edgeloc_hi_noalerts, scratch_hi_noalerts, nearfull_lo_alerts, clean_lo_none, adv_link"
+keeps_separate,16,8.0,0.5,"edgeloc_hi_noalerts, edgering_lo_alerts, loc_hi_alerts, scratch_hi_noalerts, nearfull_lo_alerts, clean_lo_none, clean_hi_alerts, missing_spc"
+discloses_gap,3,2.0,0.6666666666666666,missing_spc
+grounding_rate_mean (numbers+IDs),13,,1.0,

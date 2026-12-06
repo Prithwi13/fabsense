@@ -1,0 +1,102 @@
+{
+ "subset": {
+  "maps": 817,
+  "per_class": 100,
+  "split": "test, deduplicated, lot-grouped"
+ },
+ "mac_onnx_fp32_macro_f1_on_subset": 0.8823157666398453,
+ "runtime": "tflite",
+ "devices": {
+  "Samsung Galaxy S24 (Family)": {
+   "fp32": {
+    "compile_job": "https://workbench.aihub.qualcomm.com/jobs/jpyld67r5/",
+    "profile_job": "https://workbench.aihub.qualcomm.com/jobs/jp0wrlv25/",
+    "inference_job": "https://workbench.aihub.qualcomm.com/jobs/jp8n7z4zp/",
+    "latency_ms": 0.079,
+    "peak_memory_mb": 136.876032,
+    "layers_by_compute_unit": {
+     "NPU": 15
+    },
+    "macro_f1_on_subset": 0.8823157666398453,
+    "argmax_agreement_vs_mac_fp32": 1.0,
+    "max_abs_logit_diff_vs_mac_fp32": 0.005764961242675781,
+    "wall_minutes": 3.3982240358988443
+   },
+   "w8a8": {
+    "compile_job": "https://workbench.aihub.qualcomm.com/jobs/j56x1ndv5/",
+    "profile_job": "https://workbench.aihub.qualcomm.com/jobs/jp3dmewxg/",
+    "inference_job": "https://workbench.aihub.qualcomm.com/jobs/jgoxv344g/",
+    "latency_ms": 0.072,
+    "peak_memory_mb": 125.206528,
+    "layers_by_compute_unit": {
+     "NPU": 18
+    },
+    "macro_f1_on_subset": 0.8794244981991776,
+    "argmax_agreement_vs_mac_fp32": 0.996328029375765,
+    "max_abs_logit_diff_vs_mac_fp32": 3.6876983642578125,
+    "wall_minutes": 3.3288525183995565
+   }
+  },
+  "Dragonwing RB3 Gen 2 Vision Kit": {
+   "fp32": {
+    "compile_job": "https://workbench.aihub.qualcomm.com/jobs/j57mdx7q5/",
+    "profile_job": "https://workbench.aihub.qualcomm.com/jobs/jp47wv9qp/",
+    "inference_job": "https://workbench.aihub.qualcomm.com/jobs/jpxq1ydj5/",
+    "latency_ms": 2.651,
+    "peak_memory_mb": 15.6672,
+    "layers_by_compute_unit": {
+     "GPU": 14,
+     "NPU": 1
+    },
+    "macro_f1_on_subset": 0.8823157666398453,
+    "argmax_agreement_vs_mac_fp32": 1.0,
+    "max_abs_logit_diff_vs_mac_fp32": 0.015228986740112305,
+    "wall_minutes": 6.431912350654602
+   },
+   "w8a8": {
+    "compile_job": "https://workbench.aihub.qualcomm.com/jobs/jp8n7zxzp/",
+    "profile_job": "https://workbench.aihub.qualcomm.com/jobs/jgk1y34yp/",
+    "inference_job": "https://workbench.aihub.qualcomm.com/jobs/j5qn23y75/",
+    "latency_ms": 0.213,
+    "peak_memory_mb": 10.031104,
+    "layers_by_compute_unit": {
+     "NPU": 18
+    },
+    "macro_f1_on_subset": 0.8791499249903754,
+    "argmax_agreement_vs_mac_fp32": 0.9938800489596084,
+    "max_abs_logit_diff_vs_mac_fp32": 3.6876983642578125,
+    "wall_minutes": 7.291311534245809
+   }
+  },
+  "Dragonwing IQ-9075 EVK": {
+   "fp32": {
+    "compile_job": "https://workbench.aihub.qualcomm.com/jobs/jp47wvelp/",
+    "profile_job": "https://workbench.aihub.qualcomm.com/jobs/jpxq1y095/",
+    "inference_job": "https://workbench.aihub.qualcomm.com/jobs/j5m7z39q5/",
+    "latency_ms": 0.143,
+    "peak_memory_mb": 8.880128,
+    "layers_by_compute_unit": {
+     "NPU": 15
+    },
+    "macro_f1_on_subset": 0.8823157666398453,
+    "argmax_agreement_vs_mac_fp32": 1.0,
+    "max_abs_logit_diff_vs_mac_fp32": 0.005764961242675781,
+    "wall_minutes": 15.918113199869792
+   },
+   "w8a8": {
+    "compile_job": "https://workbench.aihub.qualcomm.com/jobs/jpv8wvnmg/",
+    "profile_job": "https://workbench.aihub.qualcomm.com/jobs/jgj9le88p/",
+    "inference_job": "https://workbench.aihub.qualcomm.com/jobs/jpeqvkn0p/",
+    "latency_ms": 0.092,
+    "peak_memory_mb": 8.192,
+    "layers_by_compute_unit": {
+     "NPU": 18
+    },
+    "macro_f1_on_subset": 0.8794244981991776,
+    "argmax_agreement_vs_mac_fp32": 0.996328029375765,
+    "max_abs_logit_diff_vs_mac_fp32": 3.6876983642578125,
+    "wall_minutes": 14.014978233973185
+   }
+  }
+ }
+}
