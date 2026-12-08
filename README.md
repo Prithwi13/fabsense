@@ -13,7 +13,7 @@ FabSense is an end-to-end yield-analytics system built on two public fab dataset
 
 Everything is served through one FastAPI service and one Streamlit dashboard, and the whole pipeline is reproducible from the raw files with `make all`.
 
-**Live demo:** https://fabsense011.streamlit.app. It runs on a 24 MB subset of the wafer data; every metric shown was computed on the full data. Open a page directly with `?page=copilot`, `?page=wafer-defects` or `?page=edge`.
+**Live demo:** https://fabsense-rhm3d9nkzatnj3ttlbb7zv.streamlit.app. It runs on a 24 MB subset of the wafer data; every metric shown was computed on the full data. Open a page directly with `?page=copilot`, `?page=wafer-defects` or `?page=edge`.
 
 | Overview | Wafer defects + similar wafers |
 |---|---|
